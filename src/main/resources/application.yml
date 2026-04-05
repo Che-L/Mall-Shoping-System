@@ -1,3 +1,62 @@
+server:
+  port: 8080
+
 spring:
-  application:
-    name: Mall-demo
+  datasource:
+    url: jdbc:mysql://localhost:3306/mall_tiny?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      database: 0
+      port: 6379
+      password:
+      timeout: 1000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+redis:
+  key:
+    prefix:
+      authCode: "mall:authCode:"
+    expire:
+      authCode: 120
+
+springdoc:
+  packages-to-scan: com.controller
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+mybatis:
+  mapper-locations:
+    - classpath:dao/*.xml
+    - classpath*:com/**/mapper/*.xml
+
+jwt:
+  secret: mall-admin-secret-key-for-jwt-token-must-be-at-least-64-characters-long-for-hs512
+  expiration: 604800
+  tokenHeader: Authorization
+  tokenHead: Bearer
+
+secure:
+  ignored:
+    urls:
+      - /swagger-ui/**
+      - /v3/api-docs/**
+      - /webjars/**
+      - /**/*.html
+      - /**/*.js
+      - /**/*.css
+      - /**/*.png
+      - /favicon.ico
+      - /actuator/**
+      - /druid/**
+      - /admin/login

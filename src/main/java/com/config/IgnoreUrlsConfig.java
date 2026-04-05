@@ -1,4 +1,4 @@
-package com.macro.mall.tiny.config;
+package com.config;
 
 import lombok.Getter;
 import lombok.Setter;

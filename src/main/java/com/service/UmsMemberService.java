@@ -1,6 +1,6 @@
-package com.macro.mall.tiny.service;
+package com.service;
 
-import com.macro.mall.tiny.common.api.CommonResult;
+import com.common.CommonResult;
 
 /**
  * @auther macrozheng

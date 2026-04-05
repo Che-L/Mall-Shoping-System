@@ -1,11 +1,14 @@
-package com.macro.mall.tiny.service.impl;
+package com.service.impl;
 
+import com.config.RedisConfig;
 import com.github.pagehelper.PageHelper;
-import com.macro.mall.tiny.mbg.mapper.PmsBrandMapper;
-import com.macro.mall.tiny.mbg.model.PmsBrand;
-import com.macro.mall.tiny.mbg.model.PmsBrandExample;
-import com.macro.mall.tiny.service.PmsBrandService;
+import com.mbg.mapper.PmsBrandMapper;
+import com.mbg.model.PmsBrand;
+import com.mbg.model.PmsBrandExample;
+import com.service.PmsBrandService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,12 +34,14 @@ public class PmsBrandServiceImpl implements PmsBrandService {
         return brandMapper.insertSelective(brand);
     }
 
+    @CacheEvict(value = RedisConfig.REDIS_KEY_DATABASE, key = "'pms:brand:'+#id")
     @Override
     public int updateBrand(Long id, PmsBrand brand) {
         brand.setId(id);
         return brandMapper.updateByPrimaryKeySelective(brand);
     }
 
+    @CacheEvict(value = RedisConfig.REDIS_KEY_DATABASE, key = "'pms:brand:'+#id")
     @Override
     public int deleteBrand(Long id) {
         return brandMapper.deleteByPrimaryKey(id);
@@ -48,6 +53,7 @@ public class PmsBrandServiceImpl implements PmsBrandService {
         return brandMapper.selectByExample(new PmsBrandExample());
     }
 
+    @Cacheable(value = RedisConfig.REDIS_KEY_DATABASE, key = "'pms:brand:'+#id", unless = "#result==null")
     @Override
     public PmsBrand getBrand(Long id) {
         return brandMapper.selectByPrimaryKey(id);

@@ -1,6 +1,5 @@
-package com.macro.mall.tiny.config;
+package com.config;
 
-import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.Configuration;
 
 /**
@@ -10,6 +9,5 @@ import org.springframework.context.annotation.Configuration;
  * @github https://github.com/macrozheng
  */
 @Configuration
-@MapperScan({"com.macro.mall.tiny.mbg.mapper","com.macro.mall.tiny.dao"})
 public class MyBatisConfig {
 }

@@ -1,4 +1,4 @@
-package com.macro.mall.tiny.common.api;
+package com.common;
 
 /**
  * @auther macrozheng

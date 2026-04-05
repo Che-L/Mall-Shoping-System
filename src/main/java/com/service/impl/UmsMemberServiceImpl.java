@@ -1,13 +1,12 @@
-package com.macro.mall.tiny.service.impl;
+package com.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import com.macro.mall.tiny.common.api.CommonResult;
-import com.macro.mall.tiny.service.RedisService;
-import com.macro.mall.tiny.service.UmsMemberService;
+import com.common.CommonResult;
+import com.service.RedisService;
+import com.service.UmsMemberService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import java.util.Random;
 

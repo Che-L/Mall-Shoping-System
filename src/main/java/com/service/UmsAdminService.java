@@ -1,6 +1,9 @@
-package com.macro.mall.tiny.service;
+package com.service;
 
-import com.macro.mall.tiny.domain.AdminUserDetails;
+import com.domain.AdminUserDetails;
+import com.domain.UmsResource;
+
+import java.util.List;
 
 /**
  * @auther macrozheng
@@ -13,6 +16,11 @@ public interface UmsAdminService {
      * 根据用户名获取用户信息
      */
     AdminUserDetails getAdminByUsername(String username);
+
+    /**
+     * 获取所以权限列表
+     */
+    List<UmsResource> getResourceList();
 
     /**
      * 用户名密码登录

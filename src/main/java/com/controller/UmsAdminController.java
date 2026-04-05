@@ -1,18 +1,13 @@
-package com.macro.mall.tiny.controller;
+package com.controller;
 
-import com.macro.mall.tiny.common.api.CommonResult;
-import com.macro.mall.tiny.domain.UmsResource;
-import com.macro.mall.tiny.service.UmsAdminService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.common.CommonResult;
+import com.domain.UmsResource;
+import com.service.UmsAdminService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +19,7 @@ import java.util.Map;
  * @date 2018/4/26
  * @github https://github.com/macrozheng
  */
-@Controller
-@Api(tags = "UmsAdminController")
+@RestController
 @Tag(name = "UmsAdminController", description = "后台用户管理")
 @RequestMapping("/admin")
 public class UmsAdminController {
@@ -36,10 +30,8 @@ public class UmsAdminController {
     @Value("${jwt.tokenHead}")
     private String tokenHead;
 
-
-    @ApiOperation(value = "登录以后返回token")
-    @RequestMapping(value = "/login", method = RequestMethod.POST)
-    @ResponseBody
+    @Operation(summary = "登录以后返回token")
+    @PostMapping("/login")
     public CommonResult login(@RequestParam String username, @RequestParam String password) {
         String token = adminService.login(username, password);
         if (token == null) {
@@ -51,9 +43,8 @@ public class UmsAdminController {
         return CommonResult.success(tokenMap);
     }
 
-    @ApiOperation(value = "登录以后返回token")
-    @RequestMapping(value = "/resourceList", method = RequestMethod.POST)
-    @ResponseBody
+    @Operation(summary = "获取用户所有可访问资源")
+    @PostMapping("/resourceList")
     public CommonResult<List<UmsResource>> resourceList() {
         List<UmsResource> resourceList = adminService.getResourceList();
         return CommonResult.success(resourceList);

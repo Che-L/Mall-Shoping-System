@@ -1,4 +1,4 @@
-package com.macro.mall.tiny.domain;
+package com.domain;
 
 import lombok.Builder;
 import lombok.Data;

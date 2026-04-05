@@ -1,20 +1,17 @@
-package com.macro.mall.tiny.controller;
+package com.controller;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ArrayUtil;
-import com.macro.mall.tiny.common.api.CommonResult;
-import com.macro.mall.tiny.mbg.model.PmsBrand;
-import com.macro.mall.tiny.service.PmsBrandService;
-import com.macro.mall.tiny.service.RedisService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.common.CommonResult;
+import com.mbg.model.PmsBrand;
+import com.service.PmsBrandService;
+import com.service.RedisService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
@@ -26,8 +23,7 @@ import java.util.Set;
  * @date 2020/3/3
  * @github https://github.com/macrozheng
  */
-@Controller
-@Api(tags = "RedisController")
+@RestController
 @Tag(name = "RedisController", description = "redis测试")
 @RequestMapping("/redis")
 public class RedisController {
@@ -36,11 +32,10 @@ public class RedisController {
     @Autowired
     private PmsBrandService brandService;
 
-    @ApiOperation("测试简单缓存")
-    @RequestMapping(value = "/simpleTest", method = RequestMethod.GET)
-    @ResponseBody
+    @Operation(summary = "测试简单缓存")
+    @GetMapping("/simpleTest")
     public CommonResult<PmsBrand> simpleTest() {
-        List<PmsBrand> brandList = brandService.list(1, 5);
+        List<PmsBrand> brandList = brandService.listBrand(1, 5);
         PmsBrand brand = brandList.get(0);
         String key = "redis:simple:" + brand.getId();
         redisService.set(key, brand);
@@ -48,11 +43,10 @@ public class RedisController {
         return CommonResult.success(cacheBrand);
     }
 
-    @ApiOperation("测试Hash结构的缓存")
-    @RequestMapping(value = "/hashTest", method = RequestMethod.GET)
-    @ResponseBody
+    @Operation(summary = "测试Hash结构的缓存")
+    @GetMapping("/hashTest")
     public CommonResult<PmsBrand> hashTest() {
-        List<PmsBrand> brandList = brandService.list(1, 5);
+        List<PmsBrand> brandList = brandService.listBrand(1, 5);
         PmsBrand brand = brandList.get(0);
         String key = "redis:hash:" + brand.getId();
         Map<String, Object> value = BeanUtil.beanToMap(brand);
@@ -62,11 +56,10 @@ public class RedisController {
         return CommonResult.success(cacheBrand);
     }
 
-    @ApiOperation("测试Set结构的缓存")
-    @RequestMapping(value = "/setTest", method = RequestMethod.GET)
-    @ResponseBody
+    @Operation(summary = "测试Set结构的缓存")
+    @GetMapping("/setTest")
     public CommonResult<Set<Object>> setTest() {
-        List<PmsBrand> brandList = brandService.list(1, 5);
+        List<PmsBrand> brandList = brandService.listBrand(1, 5);
         String key = "redis:set:all";
         redisService.sAdd(key, (Object[]) ArrayUtil.toArray(brandList, PmsBrand.class));
         redisService.sRemove(key, brandList.get(0));
@@ -74,11 +67,10 @@ public class RedisController {
         return CommonResult.success(cachedBrandList);
     }
 
-    @ApiOperation("测试List结构的缓存")
-    @RequestMapping(value = "/listTest", method = RequestMethod.GET)
-    @ResponseBody
+    @Operation(summary = "测试List结构的缓存")
+    @GetMapping("/listTest")
     public CommonResult<List<Object>> listTest() {
-        List<PmsBrand> brandList = brandService.list(1, 5);
+        List<PmsBrand> brandList = brandService.listBrand(1, 5);
         String key = "redis:list:all";
         redisService.lPushAll(key, (Object[]) ArrayUtil.toArray(brandList, PmsBrand.class));
         redisService.lRemove(key, 1, brandList.get(0));

@@ -1,7 +1,7 @@
-package com.macro.mall.tiny.service;
+package com.service;
 
 
-import com.macro.mall.tiny.mbg.model.PmsBrand;
+import com.mbg.model.PmsBrand;
 
 import java.util.List;
 

@@ -1,18 +1,20 @@
-package com.macro.mall.tiny.controller;
+package com.controller;
 
-import com.macro.mall.tiny.common.api.CommonPage;
-import com.macro.mall.tiny.common.api.CommonResult;
-import com.macro.mall.tiny.mbg.model.PmsBrand;
-import com.macro.mall.tiny.service.PmsBrandService;
+import com.common.CommonPage;
+import com.common.CommonResult;
+import com.mbg.model.PmsBrand;
+import com.service.PmsBrandService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 
 /**
  * @auther macrozheng
@@ -20,7 +22,8 @@ import java.util.List;
  * @date 2019/4/19
  * @github https://github.com/macrozheng
  */
-@Controller
+@RestController
+@Tag(name = "PmsBrandController", description = "商品品牌管理")
 @RequestMapping("/brand")
 public class PmsBrandController {
     @Autowired
@@ -28,14 +31,16 @@ public class PmsBrandController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PmsBrandController.class);
 
-    @RequestMapping(value = "/listAll", method = RequestMethod.GET)
-    @ResponseBody
+    @Operation(summary = "获取所有品牌列表")
+    @PreAuthorize("hasAuthority('brand:listAll')")
+    @GetMapping("/listAll")
     public CommonResult<List<PmsBrand>> getBrandList() {
         return CommonResult.success(brandService.listAllBrand());
     }
 
-    @RequestMapping(value = "/create", method = RequestMethod.POST)
-    @ResponseBody
+    @Operation(summary = "添加品牌")
+    @PreAuthorize("hasAuthority('brand:create')")
+    @PostMapping("/create")
     public CommonResult createBrand(@RequestBody PmsBrand pmsBrand) {
         CommonResult commonResult;
         int count = brandService.createBrand(pmsBrand);
@@ -49,9 +54,13 @@ public class PmsBrandController {
         return commonResult;
     }
 
-    @RequestMapping(value = "/update/{id}", method = RequestMethod.POST)
-    @ResponseBody
-    public CommonResult updateBrand(@PathVariable("id") Long id, @RequestBody PmsBrand pmsBrandDto, BindingResult result) {
+    @Operation(summary = "更新指定id品牌信息")
+    @PreAuthorize("hasAuthority('brand:update')")
+    @PostMapping("/update/{id}")
+    public CommonResult updateBrand(
+            @Parameter(description = "品牌id") @PathVariable("id") Long id,
+            @RequestBody PmsBrand pmsBrandDto,
+            BindingResult result) {
         CommonResult commonResult;
         int count = brandService.updateBrand(id, pmsBrandDto);
         if (count == 1) {
@@ -64,9 +73,11 @@ public class PmsBrandController {
         return commonResult;
     }
 
-    @RequestMapping(value = "/delete/{id}", method = RequestMethod.GET)
-    @ResponseBody
-    public CommonResult deleteBrand(@PathVariable("id") Long id) {
+    @Operation(summary = "删除指定id的品牌")
+    @PreAuthorize("hasAuthority('brand:delete')")
+    @GetMapping("/delete/{id}")
+    public CommonResult deleteBrand(
+            @Parameter(description = "品牌id") @PathVariable("id") Long id) {
         int count = brandService.deleteBrand(id);
         if (count == 1) {
             LOGGER.debug("deleteBrand success :id={}", id);
@@ -77,17 +88,21 @@ public class PmsBrandController {
         }
     }
 
-    @RequestMapping(value = "/list", method = RequestMethod.GET)
-    @ResponseBody
-    public CommonResult<CommonPage<PmsBrand>> listBrand(@RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum,
-                                                        @RequestParam(value = "pageSize", defaultValue = "3") Integer pageSize) {
+    @Operation(summary = "分页获取品牌列表")
+    @PreAuthorize("hasAuthority('brand:list')")
+    @GetMapping("/list")
+    public CommonResult<CommonPage<PmsBrand>> listBrand(
+            @Parameter(description = "页码") @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum,
+            @Parameter(description = "每页数量") @RequestParam(value = "pageSize", defaultValue = "3") Integer pageSize) {
         List<PmsBrand> brandList = brandService.listBrand(pageNum, pageSize);
         return CommonResult.success(CommonPage.restPage(brandList));
     }
 
-    @RequestMapping(value = "/{id}", method = RequestMethod.GET)
-    @ResponseBody
-    public CommonResult<PmsBrand> brand(@PathVariable("id") Long id) {
+    @Operation(summary = "获取指定id的品牌详情")
+    @PreAuthorize("hasAuthority('brand:list')")
+    @GetMapping("/{id}")
+    public CommonResult<PmsBrand> brand(
+            @Parameter(description = "品牌id") @PathVariable("id") Long id) {
         return CommonResult.success(brandService.getBrand(id));
     }
 }
