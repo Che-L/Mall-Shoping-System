@@ -1,6 +1,7 @@
 package com.common;
 
 import com.github.pagehelper.PageInfo;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -28,6 +29,19 @@ public class CommonPage<T> {
         result.setPageSize(pageInfo.getPageSize());
         result.setTotal(pageInfo.getTotal());
         result.setList(pageInfo.getList());
+        return result;
+    }
+
+    /**
+     * 将Spring Data分页对象转为分页信息
+     */
+    public static <T> CommonPage<T> restPage(Page<T> page) {
+        CommonPage<T> result = new CommonPage<T>();
+        result.setTotalPage(page.getTotalPages());
+        result.setPageNum(page.getNumber());
+        result.setPageSize(page.getSize());
+        result.setTotal(page.getTotalElements());
+        result.setList(page.getContent());
         return result;
     }
 

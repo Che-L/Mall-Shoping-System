@@ -7,7 +7,7 @@ import org.springframework.cache.annotation.EnableCaching;
 
 @SpringBootApplication
 @EnableCaching
-@MapperScan("com.mbg.mapper")
+@MapperScan({"com.mbg.mapper", "com.dao"})
 public class MallApplication {
     public static void main(String[] args) {
         SpringApplication.run(MallApplication.class, args);

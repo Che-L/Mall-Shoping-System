@@ -47,7 +47,9 @@ public class UmsAdminServiceImpl implements UmsAdminService {
         adminUserDetailsList.add(AdminUserDetails.builder()
                 .username("admin")
                 .password(passwordEncoder.encode("123456"))
-                .authorityList(CollUtil.toList("brand:create","brand:update","brand:delete","brand:list","brand:listAll"))
+                .authorityList(CollUtil.toList(
+                        "brand:create", "brand:update", "brand:delete", "brand:list", "brand:listAll",
+                        "esProduct:import", "esProduct:delete", "esProduct:create", "esProduct:search"))
                 .build());
         adminUserDetailsList.add(AdminUserDetails.builder()
                 .username("macro")
@@ -78,6 +80,26 @@ public class UmsAdminServiceImpl implements UmsAdminService {
                 .id(5L)
                 .name("brand:listAll")
                 .url("/brand/listAll")
+                .build());
+        resourceList.add(UmsResource.builder()
+                .id(6L)
+                .name("esProduct:import")
+                .url("/esProduct/importAll")
+                .build());
+        resourceList.add(UmsResource.builder()
+                .id(7L)
+                .name("esProduct:delete")
+                .url("/esProduct/delete/**")
+                .build());
+        resourceList.add(UmsResource.builder()
+                .id(8L)
+                .name("esProduct:create")
+                .url("/esProduct/create/**")
+                .build());
+        resourceList.add(UmsResource.builder()
+                .id(9L)
+                .name("esProduct:search")
+                .url("/esProduct/search/**")
                 .build());
     }
     @Override

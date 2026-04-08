@@ -7,6 +7,7 @@ spring:
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
+
   data:
     redis:
       host: localhost
@@ -20,6 +21,38 @@ spring:
           max-wait: -1ms
           max-idle: 8
           min-idle: 0
+
+    elasticsearch:
+      repositories:
+        enabled: ${app.es.enabled:false} # 关闭时不创建ES Repository，避免启动强依赖ES
+
+    mongodb:
+      host: localhost # MongoDB的连接地址
+      port: 27017 # MongoDB的连接端口号
+      database: mall-port # MongoDB的连接的数据库
+
+    servlet:
+      multipart:
+        enabled: true #开 启文件上传
+        max-file-size: 10MB # 限制文件上传大小为10M
+
+  elasticsearch:
+    uris: https://localhost:9200 # ES的连接地址及端口号
+    username: elastic
+    password: 123456
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    virtual-host: /mall
+    username: mall
+    password: mall
+    publisher-returns: true #消息发送到队列确认
+    publisher-confirm-type: simple #消息发送到交换器确认
+
+app:
+  es:
+    enabled: true
 
 redis:
   key:
@@ -60,3 +93,9 @@ secure:
       - /actuator/**
       - /druid/**
       - /admin/login
+
+minio:
+  endpoint: http://localhost:9000 # MinIO服务所在地址
+  bucketName: mall # 存储桶名称
+  accessKey: minioadmin # 访问的key
+  secretKey: minioadmin # 访问的秘钥
