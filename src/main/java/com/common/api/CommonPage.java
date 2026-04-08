@@ -1,4 +1,4 @@
-package com.common;
+package com.common.api;
 
 import com.github.pagehelper.PageInfo;
 import org.springframework.data.domain.Page;

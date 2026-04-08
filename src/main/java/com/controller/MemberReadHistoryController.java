@@ -1,6 +1,6 @@
 package com.controller;
 
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.nosql.mongodb.document.MemberReadHistory;
 import com.service.MemberReadHistoryService;
 import io.swagger.v3.oas.annotations.Operation;

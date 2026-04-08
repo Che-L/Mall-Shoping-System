@@ -1,7 +1,7 @@
 package com.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
-import com.common.JwtTokenUtil;
+import com.common.utils.JwtTokenUtil;
 import com.domain.AdminUserDetails;
 import com.domain.UmsResource;
 import com.service.UmsAdminService;

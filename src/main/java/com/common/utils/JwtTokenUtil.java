@@ -1,4 +1,4 @@
-package com.common;
+package com.common.utils;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

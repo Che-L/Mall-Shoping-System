@@ -1,7 +1,7 @@
 package com.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.service.RedisService;
 import com.service.UmsMemberService;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,6 +1,6 @@
 package com.service;
 
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 
 /**
  * @auther macrozheng

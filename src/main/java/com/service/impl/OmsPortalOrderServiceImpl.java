@@ -1,6 +1,6 @@
 package com.service.impl;
 
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.component.CancelOrderSender;
 import com.dto.OrderParam;
 import com.service.OmsPortalOrderService;

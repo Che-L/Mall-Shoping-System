@@ -2,7 +2,7 @@ package com.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ArrayUtil;
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.mbg.model.PmsBrand;
 import com.service.PmsBrandService;
 import com.service.RedisService;

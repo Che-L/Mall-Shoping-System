@@ -1,7 +1,7 @@
 package com.controller;
 
-import com.common.CommonPage;
-import com.common.CommonResult;
+import com.common.api.CommonPage;
+import com.common.api.CommonResult;
 import com.mbg.model.PmsBrand;
 import com.service.PmsBrandService;
 import io.swagger.v3.oas.annotations.Operation;

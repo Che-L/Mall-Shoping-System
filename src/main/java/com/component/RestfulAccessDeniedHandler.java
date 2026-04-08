@@ -1,7 +1,7 @@
 package com.component;
 
 import cn.hutool.json.JSONUtil;
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;

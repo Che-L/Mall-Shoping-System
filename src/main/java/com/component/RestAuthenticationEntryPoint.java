@@ -1,7 +1,7 @@
 package com.component;
 
 import cn.hutool.json.JSONUtil;
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;

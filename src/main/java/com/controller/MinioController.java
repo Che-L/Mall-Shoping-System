@@ -2,7 +2,7 @@ package com.controller;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.json.JSONUtil;
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.dto.BucketPolicyConfigDto;
 import com.dto.MinioUploadDto;
 import io.minio.*;

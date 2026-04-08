@@ -1,6 +1,6 @@
 package com.controller;
 
-import com.common.CommonResult;
+import com.common.api.CommonResult;
 import com.domain.UmsResource;
 import com.service.UmsAdminService;
 import io.swagger.v3.oas.annotations.Operation;
