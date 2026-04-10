@@ -2,14 +2,14 @@ pipeline {
     agent any
 
     tools {
-        maven 'maven3'
+        maven 'maven_3.9.14'
     }
 
     stages {
         stage('拉取代码') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/你的用户名/你的项目.git'
+                    url: 'https://github.com/Che-L/Mall-Shoping-System.git'
             }
         }
 
