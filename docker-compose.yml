@@ -1,0 +1,132 @@
+# Mall-demo：中间件 + 应用 一键启动
+#
+# 全栈：docker compose up -d --build
+# 仅中间件（本机跑 Spring）：docker compose up -d mysql redis mongodb elasticsearch rabbitmq minio
+#
+# 本机跑应用 + 容器中间件：SPRING_PROFILES_ACTIVE=docker
+# 全在容器内：由下方 app 服务设置 SPRING_PROFILES_ACTIVE=compose
+#
+# MySQL 首次启动会执行 ./sql/mall_init.sql（仅数据目录为空时执行一次）
+#
+# MinIO：首次使用请在控制台 http://localhost:9001 创建桶 mall（与 minio.bucketName 一致）
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mall-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mall-mysql-data:/var/lib/mysql
+      - ./sql/mall_init.sql:/docker-entrypoint-initdb.d/01-mall_init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 90s
+
+  redis:
+    image: redis:7-alpine
+    container_name: mall-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  mongodb:
+    image: mongo:7
+    container_name: mall-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mall-mongo-data:/data/db
+
+  elasticsearch:
+    build:
+      context: ./docker/elasticsearch
+      dockerfile: Dockerfile
+    image: mall-elasticsearch:8.15.3-smartcn
+    container_name: mall-elasticsearch
+    restart: unless-stopped
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - mall-es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9200 >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: mall-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: mall
+      RABBITMQ_DEFAULT_PASS: mall
+      RABBITMQ_DEFAULT_VHOST: "/mall"
+
+  minio:
+    image: minio/minio:latest
+    container_name: mall-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - mall-minio-data:/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mall-demo:latest
+    container_name: mall-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: compose
+      # 可选：限制堆内存，例如 JAVA_OPTS: "-Xms256m -Xmx512m"
+      JAVA_OPTS: ""
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mongodb:
+        condition: service_started
+      elasticsearch:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+      minio:
+        condition: service_started
+
+volumes:
+  mall-mysql-data:
+  mall-mongo-data:
+  mall-es-data:
+  mall-minio-data:

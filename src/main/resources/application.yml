@@ -82,6 +82,9 @@ jwt:
 secure:
   ignored:
     urls:
+      - /
+      - "/*.html"
+      - /swagger-ui.html
       - /swagger-ui/**
       - /v3/api-docs/**
       - /webjars/**
@@ -93,6 +96,7 @@ secure:
       - /actuator/**
       - /druid/**
       - /admin/login
+      - /sso/**
 
 minio:
   endpoint: http://localhost:9000 # MinIO服务所在地址

@@ -1,0 +1,23 @@
+# 应用与其它服务一同跑在 docker compose 网络内时使用
+# 启动：SPRING_PROFILES_ACTIVE=compose（compose 中 app 服务已配置）
+
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/mall_tiny?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+
+  data:
+    redis:
+      host: redis
+    mongodb:
+      host: mongodb
+
+  elasticsearch:
+    uris: http://elasticsearch:9200
+    username: ""
+    password: ""
+
+  rabbitmq:
+    host: rabbitmq
+
+minio:
+  endpoint: http://minio:9000

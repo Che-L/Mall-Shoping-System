@@ -1,0 +1,10 @@
+# 与仓库根目录 docker-compose.yml 中的服务联调时使用
+# 启动应用：--spring.profiles.active=docker
+#
+# 覆盖项：Elasticsearch 使用 compose 中单节点 HTTP（关闭安全），与默认 application.yml 的 https+账号 区分
+
+spring:
+  elasticsearch:
+    uris: http://localhost:9200
+    username: ""
+    password: ""

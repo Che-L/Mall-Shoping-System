@@ -35,6 +35,8 @@ public class SecurityConfig {
     private RestfulAccessDeniedHandler restfulAccessDeniedHandler;
     @Autowired
     private RestAuthenticationEntryPoint restAuthenticationEntryPoint;
+    @Autowired
+    private IgnoreUrlsConfig ignoreUrlsConfig;
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -43,26 +45,14 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                .authorizeHttpRequests(auth -> auth  // ✅ 替换 authorizeRequests
-                        .requestMatchers(
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/"),
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/*.html"),
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/favicon.ico"),
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/**/*.html"),
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/**/*.css"),
-                                AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/**/*.js")
-                        ).permitAll()
-                        .requestMatchers(
-                                AntPathRequestMatcher.antMatcher("/swagger-ui.html"),
-                                AntPathRequestMatcher.antMatcher("/swagger-ui/**"),
-                                AntPathRequestMatcher.antMatcher("/v3/api-docs/**"),
-                                AntPathRequestMatcher.antMatcher("/webjars/**"),
-                                AntPathRequestMatcher.antMatcher("/error")
-                        ).permitAll()
-                        .requestMatchers(AntPathRequestMatcher.antMatcher("/admin/login")).permitAll()
-                        .requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.OPTIONS, "/**")).permitAll()
-                        .anyRequest().authenticated()
-                )
+                .authorizeHttpRequests(auth -> {
+                    ignoreUrlsConfig.getUrls().stream()
+                            .filter(url -> url != null && !url.isBlank())
+                            .forEach(url -> auth.requestMatchers(AntPathRequestMatcher.antMatcher(url.trim())).permitAll());
+                    auth.requestMatchers(AntPathRequestMatcher.antMatcher(HttpMethod.OPTIONS, "/**")).permitAll();
+                    auth.requestMatchers(AntPathRequestMatcher.antMatcher("/error")).permitAll();
+                    auth.anyRequest().authenticated();
+                })
                 .headers(headers -> headers.cacheControl(cache -> {}))
                 .exceptionHandling(exception -> exception
                         .accessDeniedHandler(restfulAccessDeniedHandler)
